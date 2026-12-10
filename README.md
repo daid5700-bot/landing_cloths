@@ -118,3 +118,5 @@ npm run dev
 - Thư viện ảnh: `landing_cloths_2/gallery/`
 
 Khi deploy, cấu hình `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` và `R2_PUBLIC_URL`. `R2_PUBLIC_URL` là URL gốc của bucket, không kèm folder. Ảnh cũ giữ nguyên URL; thao tác xóa chỉ áp dụng cho ảnh trong `landing_cloths_2/`.
+
+# landing_cloths
