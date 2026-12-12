@@ -13,7 +13,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'pub-8e93ec9b90cc4059b88ea9d7fd512aa1.r2.dev',
+        hostname: 'pub-5a53e4b47c134ff2834046c14f763860.r2.dev',
         pathname: '/**',
       },
       {
