@@ -130,5 +130,5 @@ Hai database được backup bằng hai workflow riêng trong repo **private**
 - Web mới: khoảng 07:32 giờ Việt Nam mỗi ngày.
 
 Mỗi lần backup dùng snapshot nhất quán, khôi phục thử schema ứng dụng `public`,
-đối chiếu số dòng/checksum, mã hóa bằng age và chỉ lưu file đã mã hóa trong 90 ngày.
+đối chiếu số dòng/checksum, mã hóa bằng age và chỉ lưu file đã mã hóa trong 7 ngày.
 Không lưu dump database trong repo public này. Ảnh R2 không nằm trong backup database.
