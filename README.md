@@ -120,3 +120,15 @@ npm run dev
 Khi deploy, cấu hình `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` và `R2_PUBLIC_URL`. Đặt `R2_BUCKET_NAME=landing-cloths-2` và `R2_PUBLIC_URL=https://pub-5a53e4b47c134ff2834046c14f763860.r2.dev` (URL gốc của bucket, không kèm folder). Ảnh đã sao chép và URL trong database của project 2 dùng bucket riêng này; thao tác xóa chỉ áp dụng cho ảnh trong `landing_cloths_2/`.
 
 # landing_cloths
+
+## Backup database hằng ngày
+
+Hai database được backup bằng hai workflow riêng trong repo **private**
+[`landing-cloths-db-backups`](https://github.com/daid5700-bot/landing-cloths-db-backups/actions):
+
+- Web cũ: khoảng 07:17 giờ Việt Nam mỗi ngày.
+- Web mới: khoảng 07:32 giờ Việt Nam mỗi ngày.
+
+Mỗi lần backup dùng snapshot nhất quán, khôi phục thử schema ứng dụng `public`,
+đối chiếu số dòng/checksum, mã hóa bằng age và chỉ lưu file đã mã hóa trong 90 ngày.
+Không lưu dump database trong repo public này. Ảnh R2 không nằm trong backup database.

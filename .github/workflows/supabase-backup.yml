@@ -1,51 +1,18 @@
-name: Daily Supabase Backup
+name: Database backups moved to private repository
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch: 
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  backup:
-    runs-on: ubuntu-latest
-
+  backup-location:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Lấy thời gian hiện tại
-        id: date
-        run: echo "date=$(date +'%Y-%m-%d_%H-%M')" >> $GITHUB_OUTPUT
-
-      - name: Cài đặt PostgreSQL 17 Client
+      - name: Show private daily backup workflows
         run: |
-          sudo apt-get update
-          # Ubuntu 24.04 chỉ cung cấp PostgreSQL 16, nên thêm kho PGDG chính thức
-          # để cài pg_dump 17, tương thích với Supabase PostgreSQL 17.
-          sudo apt-get install -y curl ca-certificates
-          sudo install -d /usr/share/postgresql-common/pgdg
-          sudo curl --fail --silent --show-error \
-            -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
-            https://www.postgresql.org/media/keys/ACCC4CF8.asc
-          . /etc/os-release
-          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg main" \
-            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client-17
-          pg_dump --version
-
-      - name: Backup Database bằng pg_dump
-        env:
-          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: |
-          if [ -z "$PGPASSWORD" ]; then
-            echo "LỖI: Chưa cấu hình SUPABASE_DB_PASSWORD trong Github Secrets!"
-            exit 1
-          fi
-          
-          # Sử dụng tham số tường minh để tránh lỗi parse URL của pg_dump
-          pg_dump -h aws-1-ap-southeast-1.pooler.supabase.com -p 5432 -U postgres.biaiohzfozhumggxikez -d postgres --clean --if-exists --format=c --file=backup-${{ steps.date.outputs.date }}.dump
-
-      - name: Lưu trữ Backup File vào Github Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: supabase-backup-${{ steps.date.outputs.date }}
-          path: backup-${{ steps.date.outputs.date }}.dump
-          retention-days: 90
+          echo 'Daily backups for both databases now run in the private repository:'
+          echo 'https://github.com/daid5700-bot/landing-cloths-db-backups/actions'
+          echo 'This public repository does not create or store database dumps.'
+          echo 'Daily database backups: https://github.com/daid5700-bot/landing-cloths-db-backups/actions' >> "$GITHUB_STEP_SUMMARY"
